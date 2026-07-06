@@ -1,0 +1,37 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-canvas text-ink font-body antialiased;
+  }
+  h1, h2, h3 {
+    @apply font-display;
+  }
+  :focus-visible {
+    outline: 2px solid #3F6659;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-sm px-4 py-2.5 text-sm font-medium tracking-wide transition-colors disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-primary {
+    @apply btn bg-ink text-canvas hover:bg-moss;
+  }
+  .btn-secondary {
+    @apply btn border border-ink/20 text-ink hover:border-ink;
+  }
+  .input {
+    @apply w-full rounded-sm border border-line bg-white/60 px-3 py-2.5 text-sm focus:border-moss;
+  }
+  .label {
+    @apply text-xs uppercase tracking-[0.14em] text-ink/60;
+  }
+  .stamp-tag {
+    @apply inline-block rotate-[-2deg] rounded-[2px] border px-2 py-0.5 text-[10px] uppercase tracking-[0.12em];
+  }
+}
